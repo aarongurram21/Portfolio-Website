@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Spider-Man Dark Theme - Red, Blue, Metallic */
+    --background: 220 20% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Spider-Man Red */
+    --primary: 0 85% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Spider-Man Blue */
+    --secondary: 220 90% 52%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 220 90% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 0 85% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom Spider-Man tokens */
+    --spidey-red: 0 85% 50%;
+    --spidey-blue: 220 90% 52%;
+    --spidey-dark-blue: 220 85% 35%;
+    --spidey-metallic: 220 10% 70%;
+    --spidey-silver: 220 8% 82%;
+    --spidey-dark: 220 20% 6%;
+    --spidey-card: 220 18% 10%;
+    --spidey-card-hover: 220 18% 14%;
+    --spidey-glow-red: 0 85% 50%;
+    --spidey-glow-blue: 220 90% 52%;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 90% 52%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 0 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient-spidey {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(0 85% 50%), hsl(220 90% 52%));
+  }
+
+  .bg-gradient-spidey {
+    background-image: linear-gradient(135deg, hsl(0 85% 50%), hsl(220 90% 52%));
+  }
+
+  .bg-gradient-spidey-dark {
+    background-image: linear-gradient(135deg, hsl(220 20% 6%), hsl(220 18% 12%));
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px hsl(0 85% 50% / 0.3), 0 0 60px hsl(0 85% 50% / 0.1);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px hsl(220 90% 52% / 0.3), 0 0 60px hsl(220 90% 52% / 0.1);
+  }
+
+  .border-gradient-spidey {
+    border-image: linear-gradient(135deg, hsl(0 85% 50%), hsl(220 90% 52%)) 1;
+  }
+
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+}
